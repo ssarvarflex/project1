@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JungleGym - FitnesClub</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon" href="./pngwing.com.png" type="image/x-icon">
+</head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --lime: #c8f135;
+    --lime-dark: #a8d020;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --dark2: #1a1a1a;
+    --gray: #2a2a2a;
+    --text-muted: #888;
+    --white: #fff;
+    --border: #2a2a2a;
+
+    --bg-body: #ffffff;
+    --bg-section: #f2f2f2;
+    --bg-card: #ffffff;
+    --text-main: #222222;
+    --text-sub: #666666;
+    --card-border: #e0e0e0;
+    --input-bg: #ffffff;
+    --input-bdr: #cccccc;
+    --contact-bg: #f5f5f5;
+    --why-bg: #111111;
+    --pricing-bg: #ffffff;
+    --pricing-card-bg: #f5f5f5;
+    --nav-dark: #111111;
+    --shadow: rgba(0, 0, 0, 0.08);
+  }
+
+  body.dark-mode {
+    --bg-body: #0d0d0d;
+    --bg-section: #161616;
+    --bg-card: #1a1a1a;
+    --text-main: #e8e8e8;
+    --text-sub: #888888;
+    --card-border: #2a2a2a;
+    --input-bg: #1a1a1a;
+    --input-bdr: #333333;
+    --contact-bg: #111111;
+    --why-bg: #050505;
+    --pricing-bg: #111111;
+    --pricing-card-bg: #1a1a1a;
+    --nav-dark: #050505;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  body {
+    font-family: 'Barlow', Arial, sans-serif;
+    color: var(--text-main);
+    background: var(--bg-body);
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .logo img {
+    width: 90px;
+    height: auto;
+    display: block;
+  }
+
+  .footer-logo {
+    margin-bottom: 10px;
+  }
+
+  nav {
+    background-color: var(--dark);
+    padding: 10px 32px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(200, 241, 53, 0.15);
+    gap: 0;
+  }
+
+  nav .logo {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    margin-right: 0;
+  }
+
+  nav .logo img {
+    width: 90px;
+    height: auto;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  nav ul a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+    padding: 4px 8px;
+    white-space: nowrap;
+  }
+
+  nav ul a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--lime);
+    bottom: 0;
+    left: 8px;
+    transition: width 0.2s;
+  }
+
+  nav ul a:hover {
+    color: var(--lime);
+  }
+
+  nav ul a:hover::after {
+    width: calc(100% - 16px);
+  }
+
+  /* Tariflar tugmasi */
+  nav ul a.nav-price {
+    background: rgba(200, 241, 53, 0.1);
+    border: 1px solid rgba(200, 241, 53, 0.3);
+    border-radius: 3px;
+    padding: 5px 12px;
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  nav ul a.nav-price:hover {
+    background: rgba(200, 241, 53, 0.2);
+    color: var(--lime);
+  }
+
+  nav ul a.nav-price::after {
+    display: none;
+  }
+
+  /* Dropdown */
+  .dropdown {
+    position: relative;
+  }
+
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    border: 1px solid rgba(200, 241, 53, 0.2);
+    border-radius: 4px;
+    min-width: 220px;
+    overflow: hidden;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .dropdown-menu a {
+    display: block;
+    padding: 11px 16px;
+    font-size: 13px;
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.15s, color 0.15s;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .dropdown-menu a::after {
+    display: none;
+  }
+
+  .dropdown-menu a:last-child {
+    border-bottom: none;
+  }
+
+  .dropdown-menu a:hover {
+    background: rgba(200, 241, 53, 0.1);
+    color: var(--lime);
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+
+  nav .btn {
+    background-color: var(--lime);
+    color: var(--dark);
+    padding: 8px 18px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+    margin-left: 12px;
+    white-space: nowrap;
+  }
+
+  nav .btn:hover {
+    background: var(--lime-dark);
+    transform: translateY(-1px);
+  }
+
+  .hero {
+    background-color: var(--black);
+    color: white;
+    text-align: center;
+    padding: 110px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 15vw, 200px);
+    color: rgba(200, 241, 53, 0.04);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: 10px;
+    z-index: 0;
+  }
+
+  .hero>* {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: clamp(52px, 8vw, 90px);
+    margin-bottom: 18px;
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .hero h1 span {
+    color: var(--lime);
+    display: block;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: #aaa;
+    margin-bottom: 36px;
+    line-height: 1.7;
+    font-weight: 400;
+  }
+
+  .hero a {
+    background-color: var(--lime);
+    color: var(--dark);
+    padding: 14px 36px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+  }
+
+  .hero a:hover {
+    background: var(--lime-dark);
+    transform: translateY(-2px);
+  }
+
+  .classes {
+    padding: 70px 40px;
+    background-color: #f2f2f2;
+  }
+
+  .classes h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    margin-bottom: 36px;
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--dark);
+  }
+
+  .cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .card {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 28px 20px;
+    width: 220px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--lime);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  }
+
+  .card .icon {
+    font-size: 38px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    color: var(--dark);
+  }
+
+  .card p {
+    font-size: 13px;
+    color: #777;
+    font-weight: 600;
+  }
+
+  .trainers {
+    padding: 70px 40px;
+    text-align: center;
+    background: #fff;
+  }
+
+  .trainers h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+    color: var(--dark);
+  }
+
+  .trainer-list {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .trainer {
+    width: 160px;
+  }
+
+  .trainer .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: var(--lime);
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 3px solid var(--lime);
+    transition: transform 0.2s;
+  }
+
+  .trainer:hover .avatar {
+    transform: scale(1.05);
+  }
+
+  .trainer h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    color: var(--dark);
+  }
+
+  .trainer p {
+    font-size: 12px;
+    color: #888;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .pricing {
+    padding: 70px 40px;
+    background-color: #f2f2f2;
+    text-align: center;
+  }
+
+  .pricing h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+    color: var(--dark);
+  }
+
+  .pricing-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .pricing-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 32px 24px;
+    width: 240px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .pricing-card.featured {
+    background-color: var(--dark);
+    border: 2px solid var(--lime);
+    color: #fff;
+  }
+
+  .badge {
+    display: inline-block;
+    background-color: var(--lime);
+    color: var(--dark);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .pricing-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+  }
+
+  .pricing-card .price {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .pricing-card .price span {
+    font-size: 13px;
+    font-weight: 400;
+    color: #999;
+  }
+
+  .pricing-card.featured .price span {
+    color: #aaa;
+  }
+
+  .pricing-card p {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 22px;
+    font-weight: 600;
+  }
+
+  .pricing-card.featured p {
+    color: #aaa;
+  }
+
+  .pricing-card ul {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 26px;
+  }
+
+  .pricing-card ul li {
+    font-size: 13px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    color: #444;
+    font-weight: 600;
+  }
+
+  .pricing-card.featured ul li {
+    color: #ccc;
+    border-bottom-color: #2a2a2a;
+  }
+
+  .pricing-card ul li::before {
+    content: "✓ ";
+    color: var(--lime);
+    font-weight: 700;
+  }
+
+  .pricing-card a {
+    display: block;
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 11px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+
+  .pricing-card.featured a {
+    background-color: var(--lime);
+    color: var(--dark);
+  }
+
+  .pricing-card a:hover {
+    opacity: 0.85;
+  }
+
+  .contact {
+    padding: 70px 40px;
+    background-color: #fff;
+    text-align: center;
+  }
+
+  .contact h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    color: var(--dark);
+  }
+
+  .contact-sub {
+    font-size: 14px;
+    color: #888;
+    margin-bottom: 28px;
+    font-weight: 600;
+  }
+
+  .contact form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .form-row input {
+    flex: 1;
+  }
+
+  .contact input,
+  .contact select,
+  .contact textarea {
+    padding: 11px 14px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-size: 14px;
+    font-family: 'Barlow', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .contact input:focus,
+  .contact select:focus,
+  .contact textarea:focus {
+    border-color: var(--lime);
+  }
+
+  .contact textarea {
+    resize: none;
+  }
+
+  .contact button {
+    background-color: var(--lime);
+    color: var(--dark);
+    padding: 13px;
+    border: none;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Barlow', sans-serif;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .contact button:hover {
+    background: var(--lime-dark);
+    transform: translateY(-1px);
+  }
+
+  .why-us {
+    padding: 70px 40px;
+    background-color: var(--dark);
+    color: white;
+    text-align: center;
+  }
+
+  .why-us h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    margin-bottom: 40px;
+    letter-spacing: 2px;
+  }
+
+  .why-grid {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .why-item {
+    background-color: var(--dark2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 30px 20px;
+    width: 200px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .why-item:hover {
+    border-color: var(--lime);
+    transform: translateY(-3px);
+  }
+
+  .why-icon {
+    font-size: 34px;
+    margin-bottom: 14px;
+  }
+
+  .why-item h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    color: #fff;
+    letter-spacing: 1px;
+  }
+
+  .why-item p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+  }
+
+  footer {
+    background-color: var(--black);
+    color: #555;
+    text-align: center;
+    padding: 30px 25px;
+    font-size: 13px;
+    border-top: 1px solid rgba(200, 241, 53, 0.1);
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 10px;
+  }
+
+  .footer-logo .logo-the {
+    font-size: 9px;
+    margin-top: 3px;
+  }
+
+  .footer-logo .logo-main,
+  .footer-logo .logo-gym {
+    font-size: 22px;
+  }
+
+  .btn-lime {
+    display: inline-block;
+    background-color: var(--lime);
+    color: var(--dark);
+    padding: 10px 22px;
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn-dark {
+    display: inline-block;
+    background-color: var(--dark);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    background-color: transparent;
+    color: var(--dark);
+    padding: 9px 20px;
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--dark);
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--dark);
+    color: #fff;
+  }
+
+  .btn-danger {
+    display: inline-block;
+    background-color: rgba(204, 34, 34, 0.07);
+    color: #cc2222;
+    padding: 9px 20px;
+    border-radius: 3px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid rgba(204, 34, 34, 0.3);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .btn-danger:hover {
+    background-color: rgba(204, 34, 34, 0.15);
+  }
+
+  .btn-sm {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .btn-lg {
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+
+  .btn-block {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .btn-pill {
+    border-radius: 50px;
+  }
+
+  .btn-lime:hover,
+  .btn-dark:hover {
+    opacity: 0.85;
+  }
+
+  .btn-lime:active,
+  .btn-dark:active,
+  .btn-outline:active,
+  .btn-danger:active {
+    transform: scale(0.98);
+  }
+
+  @media (max-width: 768px) {
+    nav {
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .logo-tagline {
+      display: none;
+    }
+
+    nav ul {
+      gap: 14px;
+    }
+
+    .hero {
+      padding: 70px 20px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+    }
+
+    .classes,
+    .trainers,
+    .pricing,
+    .contact,
+    .why-us {
+      padding: 50px 20px;
+    }
+
+    .card {
+      width: 160px;
+    }
+
+    .pricing-card {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .form-row {
+      flex-direction: column;
+    }
+
+    .why-item {
+      width: 160px;
+      padding: 20px 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    nav ul {
+      display: none;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+    }
+
+    .card {
+      width: 140px;
+      padding: 14px;
+    }
+
+    .why-item {
+      width: 140px;
+    }
+  }
+
+  body {
+    background: var(--bg-body);
+    color: var(--text-main);
+  }
+
+  .classes {
+    background-color: var(--bg-section);
+  }
+
+  .trainers {
+    background-color: var(--bg-body);
+  }
+
+  .pricing {
+    background-color: var(--bg-section);
+  }
+
+  .contact {
+    background-color: var(--contact-bg);
+  }
+
+  .why-us {
+    background-color: var(--why-bg);
+  }
+
+  footer {
+    background-color: var(--nav-dark);
+  }
+
+  .card {
+    background-color: var(--bg-card);
+    border-color: var(--card-border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+
+  .card h3 {
+    color: var(--text-main);
+  }
+
+  .card p {
+    color: var(--text-sub);
+  }
+
+  .classes h2,
+  .trainers h2,
+  .pricing h2,
+  .contact h2,
+  .trainer h4 {
+    color: var(--text-main);
+  }
+
+  .trainer p {
+    color: var(--text-sub);
+  }
+
+  .pricing-card {
+    background-color: var(--pricing-card-bg);
+    border-color: var(--card-border);
+  }
+
+  .pricing-card.featured {
+    background-color: var(--bg-card);
+    border-color: var(--lime);
+  }
+
+  .pricing-card h3 {
+    color: var(--text-main);
+  }
+
+  .pricing-card p {
+    color: var(--text-sub);
+  }
+
+  .pricing-card .price {
+    color: var(--text-main);
+  }
+
+  .pricing-card ul li {
+    color: var(--text-main);
+    border-bottom-color: var(--card-border);
+  }
+
+  .pricing-card:not(.featured) a {
+    background-color: var(--text-main);
+  }
+
+  body.dark-mode .pricing-card:not(.featured) a {
+    background-color: #333;
+    color: #eee;
+  }
+
+  .contact input,
+  .contact select,
+  .contact textarea {
+    background: var(--input-bg);
+    border-color: var(--input-bdr);
+    color: var(--text-main);
+  }
+
+  .contact-sub {
+    color: var(--text-sub);
+  }
+
+  .contact p.contact-sub {
+    color: var(--text-sub);
+  }
+
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 13px;
+    color: #aaa;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+
+  .theme-toggle .toggle-icon {
+    font-size: 15px;
+    transition: transform 0.4s;
+  }
+
+  body.dark-mode .theme-toggle .toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  nav .theme-toggle {
+    margin-left: 8px;
+  }
+</style>
+
+<body>
+  <nav>
+    <div class="logo">
+      <img src="./pngwing.com.png" alt="JungleGym">
+    </div>
+    <ul>
+      <li><a href="#classes">Mashg'ulotlar</a></li>
+      <li><a href="#trainers">Murabbiylar</a></li>
+      <a href="#pricing">Tariflar</a>
+      <li><a href="#contact">Aloqa</a></li>
+    </ul>
+    <a href="SignIn.html" class="btn">Kirish</a>
+    <button class="theme-toggle" onclick="toggleTheme()" title="Kun/Tun rejimi">
+      <span class="toggle-icon"></span>
+      <span class="toggle-label">Tun</span>
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-bg-text">JUNGLE GYM</div>
+    <h1>Kuchingni <span>ko'rsat!</span></h1>
+    <p>Professional murabbiylar bilan maqsadingizga erishing.
+      <br>
+      Har bir qadam — g'alabaga yaqinlashish.
+    </p>
+    <a href="#classes">Boshlash</a>
+  </section>
+
+  <section class="classes" id="classes">
+    <h2>Mashg'ulot turlari</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon"></div>
+        <h3>CrossFit</h3>
+        <p>Kuch va chidamlilik</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>Yoga</h3>
+        <p>Moslashuvchanlik</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>Kuch mashqi</h3>
+        <p>Mushak qurish</p>
+      </div>
+      <div class="card">
+        <div class="icon"></div>
+        <h3>Kardio</h3>
+        <p>Yog' yo'qotish</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="trainers" id="trainers">
+    <h2>Murabbiylar</h2>
+    <div class="trainer-list">
+      <div class="trainer">
+        <div class="avatar">
+          <img src="./1.PNG" alt="Adam Lloyd" style="width: 100px; border-radius: 100%;">
+        </div>
+        <h4>Adam Lloyd</h4>
+        <p>CrossFit</p>
+      </div>
+      <div class="trainer">
+        <div class="avatar">
+          <img src="./2.PNG" alt="Caroline" style="width: 100px; border-radius: 100%;">
+        </div>
+        <h4>Caroline Circuits</h4>
+        <p>Yoga</p>
+      </div>
+      <div class="trainer">
+        <div class="avatar">
+          <img src="./Снимок.PNG" alt="Vaughn" style="width: 100px; border-radius: 100%;">
+        </div>
+        <h4>Vaughn</h4>
+        <p>Kuch mashqi</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h2>Tariflar</h2>
+    <div class="pricing-cards">
+
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="price">299 000 <span>so'm/oy</span></div>
+        <p>Yangi boshlovchilar uchun</p>
+        <ul>
+          <li>Haftada 3 mashg'ulot</li>
+          <li>Guruh darslari</li>
+          <li>Kiyinish xonasi</li>
+        </ul>
+        <a href="#contact">Tanlash</a>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="badge">Eng mashhur</div>
+        <h3>Pro</h3>
+        <div class="price">499 000 <span>so'm/oy</span></div>
+        <p>Faol sportchilar uchun</p>
+        <ul>
+          <li>Cheksiz mashg'ulotlar</li>
+          <li>Shaxsiy murabbiy (2x/oy)</li>
+          <li>Ovqatlanish rejasi</li>
+          <li>Kiyinish xonasi</li>
+        </ul>
+        <a href="#contact">Tanlash</a>
+      </div>
+
+      <div class="pricing-card">
+        <h3>Elite</h3>
+        <div class="price">899 000 <span>so'm/oy</span></div>
+        <p>Professional natijalar uchun</p>
+        <ul>
+          <li>Hamma narsa Pro-da bor</li>
+          <li>Shaxsiy murabbiy (8x/oy)</li>
+          <li>Body composition tahlil</li>
+          <li>VIP kiyinish xonasi</li>
+        </ul>
+        <a href="#contact">Tanlash</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>A'zo bo'lish</h2>
+    <p class="contact-sub">Ma'lumotlaringizni qoldiring — siz bilan bog'lanamiz</p>
+    <form>
+      <div class="form-row">
+        <input type="text" placeholder="Ismingiz">
+        <input type="tel" placeholder="Telefon raqam">
+      </div>
+      <select>
+        <option>Tarif tanlang</option>
+        <option>Starter — 299 000 so'm</option>
+        <option>Pro — 499 000 so'm</option>
+        <option>Elite — 899 000 so'm</option>
+      </select>
+      <textarea placeholder="Qo'shimcha izoh (ixtiyoriy)..." rows="3"></textarea>
+      <button type="submit">Yuborish →</button>
+    </form>
+  </section>
+
+  <section class="why-us">
+    <h2>Nima uchun JungleGym?</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon"></div>
+        <h4>Natija kafolati</h4>
+        <p>Birinchi oyda ko'rinadigan natija yoki pulni qaytaramiz</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"></div>
+        <h4>Qulay joylashuv</h4>
+        <p>Shahar markazida, 24/7 ochiq, bepul avtoturargoh</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"></div>
+        <h4>Ovqatlanish rejasi</h4>
+        <p>Har bir a'zo uchun shaxsiy dietolog maslahati</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"></div>
+        <h4>Ilovamiz bor</h4>
+        <p>Mashg'ulot jadvali va taraqqiyotni kuzatish — barchasi qo'lingizda</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">
+      <img src="./pngwing.com.png" alt="JungleGym" style="width:80px; opacity:0.4; filter:grayscale(1);">
+    </div>
+    <p>© 2024 JungleGym — Navai</p>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const savedTheme = localStorage.getItem('jg_theme');
+    if (savedTheme === 'dark') applyDark();
+
+    function applyDark() {
+      document.body.classList.add('dark-mode');
+      const icon = document.querySelector('.toggle-icon');
+      const label = document.querySelector('.toggle-label');
+
+      if (label) label.textContent = 'Kun';
+    }
+
+    function applyLight() {
+      document.body.classList.remove('dark-mode');
+      const icon = document.querySelector('.toggle-icon');
+      const label = document.querySelector('.toggle-label');
+
+      if (label) label.textContent = 'Tun';
+    }
+
+    function toggleTheme() {
+      if (document.body.classList.contains('dark-mode')) {
+        applyLight();
+        localStorage.setItem('jg_theme', 'light');
+      } else {
+        applyDark();
+        localStorage.setItem('jg_theme', 'dark');
+      }
+    }
+  </script>
+
+</body>
+
+</html>

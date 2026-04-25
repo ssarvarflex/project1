@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JungleGym — Admin Panel</title>
+  <link rel="stylesheet" href="admin-style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon" href="./pngwing.com.png" type="image/x-icon">
+</head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap');
+
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --lime: #c8f135;
+    --lime-dim: rgba(200, 241, 53, 0.1);
+    --lime-dark: #a8d020;
+    --bg: #f5f5f5;
+    --bg-card: #ffffff;
+    --bg-nav: #0a0a0a;
+    --bg-sidebar: #ffffff;
+    --text: #222222;
+    --muted: #777777;
+    --nav-link: #aaaaaa;
+    --border: #dddddd;
+    --input-bg: #ffffff;
+    --input-bdr: #cccccc;
+    --shadow: rgba(0, 0, 0, 0.06);
+    --success: #2a9d2a;
+    --success-bg: rgba(42, 157, 42, 0.1);
+    --danger: #cc2222;
+    --danger-bg: rgba(204, 34, 34, 0.07);
+    --danger-bdr: rgba(204, 34, 34, 0.25);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0d0d0d;
+      --bg-card: #161616;
+      --bg-sidebar: #111111;
+      --text: #e8e8e8;
+      --muted: #666666;
+      --border: #2a2a2a;
+      --input-bg: #161616;
+      --input-bdr: #2a2a2a;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --success: #6fcf6f;
+      --success-bg: rgba(111, 207, 111, 0.1);
+      --danger: #ff6b6b;
+      --danger-bg: rgba(220, 50, 50, 0.1);
+      --danger-bdr: rgba(220, 50, 50, 0.3);
+    }
+  }
+
+  /* Dark mode - manually set via toggle */
+  :root[data-theme="dark"] {
+    --bg: #0d0d0d;
+    --bg-card: #161616;
+    --bg-sidebar: #111111;
+    --text: #e8e8e8;
+    --muted: #666666;
+    --border: #2a2a2a;
+    --input-bg: #161616;
+    --input-bdr: #2a2a2a;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --success: #6fcf6f;
+    --success-bg: rgba(111, 207, 111, 0.1);
+    --danger: #ff6b6b;
+    --danger-bg: rgba(220, 50, 50, 0.1);
+    --danger-bdr: rgba(220, 50, 50, 0.3);
+  }
+
+  /* Light mode - manually set via toggle (overrides system dark) */
+  :root[data-theme="light"] {
+    --bg: #f5f5f5;
+    --bg-card: #ffffff;
+    --bg-sidebar: #ffffff;
+    --text: #222222;
+    --muted: #777777;
+    --border: #dddddd;
+    --input-bg: #ffffff;
+    --input-bdr: #cccccc;
+    --shadow: rgba(0, 0, 0, 0.06);
+    --success: #2a9d2a;
+    --success-bg: rgba(42, 157, 42, 0.1);
+    --danger: #cc2222;
+    --danger-bg: rgba(204, 34, 34, 0.07);
+    --danger-bdr: rgba(204, 34, 34, 0.25);
+  }
+
+  body {
+    font-family: 'Barlow', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+  }
+
+  .logo-the {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 10px;
+    color: var(--lime);
+    letter-spacing: 2px;
+    margin-right: 4px;
+    font-weight: 400;
+    align-self: flex-start;
+    margin-top: 3px;
+  }
+
+  .logo-main {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  .logo-gym {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 24px;
+    color: var(--lime);
+    letter-spacing: 2px;
+    margin-left: 4px;
+  }
+
+  nav {
+    background-color: var(--bg-nav);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(200, 241, 53, 0.1);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-badge {
+    background: var(--lime-dim);
+    color: var(--lime);
+    border: 1px solid rgba(200, 241, 53, 0.2);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  nav a.logout {
+    color: var(--nav-link);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  nav a.logout:hover {
+    color: var(--lime);
+  }
+
+  /* ---- THEME TOGGLE ---- */
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #aaaaaa;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .theme-toggle:hover {
+    background: var(--lime-dim);
+    border-color: rgba(200, 241, 53, 0.3);
+    color: var(--lime);
+  }
+
+  .toggle-icon {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .toggle-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---- END THEME TOGGLE ---- */
+
+  .admin-layout {
+    display: flex;
+    flex: 1;
+    min-height: calc(100vh - 54px);
+  }
+
+  /* ---- SIDEBAR ---- */
+  .sidebar {
+    width: 220px;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border);
+    padding: 24px 0;
+    flex-shrink: 0;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 24px;
+    margin-bottom: 8px;
+    margin-top: 20px;
+    display: block;
+  }
+
+  .sidebar-label:first-child {
+    margin-top: 0;
+  }
+
+  .sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 24px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .sidebar a:hover,
+  .sidebar a.active {
+    background: var(--lime-dim);
+    color: var(--text);
+    border-left-color: var(--lime);
+  }
+
+  .content {
+    flex: 1;
+    padding: 40px;
+    overflow-x: hidden;
+  }
+
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .page-header h1 {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--text);
+    letter-spacing: 2px;
+  }
+
+  .page-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 36px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px;
+    box-shadow: 0 2px 6px var(--shadow);
+    transition: transform 0.2s, background 0.3s, border-color 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .stat-card.highlight {
+    border-color: var(--lime);
+    background: var(--lime-dim);
+  }
+
+  .stat-card .stat-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .stat-card .stat-value {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  .stat-card.highlight .stat-value {
+    color: var(--lime);
+  }
+
+  .stat-card .stat-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .table-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px var(--shadow);
+    margin-bottom: 28px;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .table-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead {
+    background: var(--bg);
+  }
+
+  thead th {
+    padding: 11px 24px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr {
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover {
+    background: var(--bg);
+  }
+
+  tbody td {
+    padding: 13px 24px;
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .badge-lime {
+    background: var(--lime-dim);
+    color: var(--lime-dark);
+    border: 1px solid rgba(200, 241, 53, 0.3);
+  }
+
+  .badge-active {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .badge-inactive {
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 3px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .btn:hover {
+    opacity: 0.85;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-lime {
+    background: var(--lime);
+    color: #111;
+  }
+
+  .btn-dark {
+    background: #111;
+    color: #fff;
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--lime);
+    opacity: 1;
+  }
+
+  .btn-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger-bdr);
+  }
+
+  .btn-sm {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .btn-lg {
+    padding: 12px 28px;
+    font-size: 16px;
+  }
+
+  .form-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 6px var(--shadow);
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .form-section h2 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  select,
+  textarea {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-bdr);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.3s, color 0.3s;
+    appearance: none;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--lime);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23777' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 8px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .alert {
+    padding: 11px 16px;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+
+  .alert-success {
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid rgba(42, 157, 42, 0.2);
+  }
+
+  .alert-danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+    border: 1px solid var(--danger-bdr);
+  }
+
+  footer {
+    background-color: #0a0a0a;
+    color: #555;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+    border-top: 1px solid rgba(200, 241, 53, 0.08);
+  }
+
+  @media (max-width: 1024px) {
+    .sidebar {
+      width: 180px;
+    }
+
+    .content {
+      padding: 28px 20px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    nav {
+      padding: 12px 20px;
+    }
+
+    .admin-layout {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      width: 100%;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sidebar-label {
+      display: none;
+    }
+
+    .sidebar a {
+      padding: 7px 14px;
+      border-left: none;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .sidebar a.active,
+    .sidebar a:hover {
+      border-left: none;
+    }
+
+    .content {
+      padding: 18px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .page-header h1 {
+      font-size: 28px;
+    }
+
+    .form-section {
+      padding: 18px;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    thead th,
+    tbody td {
+      padding: 10px 14px;
+    }
+
+    .table-header {
+      padding: 14px 16px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .nav-badge {
+      display: none;
+    }
+
+    table {
+      font-size: 13px;
+    }
+
+    .toggle-label {
+      display: none;
+    }
+  }
+</style>
+
+<body>
+
+  <nav>
+    <a href="JungleGym.html" class="logo-link">
+      <span class="logo-the">THE</span>
+      <span class="logo-main">JUNGLE</span><span class="logo-gym">GYM</span>
+    </a>
+    <div class="nav-right">
+      <span class="nav-badge"> Admin</span>
+      <button class="theme-toggle" onclick="toggleTheme()" title="Kun/Tun rejimi">
+        <span class="toggle-icon"></span>
+        <span class="toggle-label">Tun</span>
+      </button>
+      <a href="SignIn.html" class="logout" onclick="logout()">Chiqish →</a>
+    </div>
+  </nav>
+
+  <div class="admin-layout">
+
+    <aside class="sidebar">
+      <span class="sidebar-label">Asosiy</span>
+      <a href="#dashboard" class="active" onclick="showPage('dashboard', this)">
+        <span></span> Dashboard
+      </a>
+      <a href="#members" onclick="showPage('members', this)">
+        <span></span> A'zolar
+      </a>
+      <a href="#trainers" onclick="showPage('trainers', this)">
+        <span></span> Murabbiylar
+      </a>
+
+      <span class="sidebar-label">Boshqaruv</span>
+      <a href="#add-member" onclick="showPage('add-member', this)">
+        <span></span> A'zo qo'shish
+      </a>
+      <a href="#settings" onclick="showPage('settings', this)">
+        <span></span> Sozlamalar
+      </a>
+    </aside>
+
+    <main class="content">
+
+      <div id="page-dashboard" class="page">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Xush kelibsiz! Bugungi holat quyida.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card highlight">
+            <div class="stat-label">Jami A'zolar</div>
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-sub">Ro'yxatdagi a'zolar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Starter</div>
+            <div class="stat-value" id="stat-starter">0</div>
+            <div class="stat-sub">299 000 so'm/oy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Pro</div>
+            <div class="stat-value" id="stat-pro">0</div>
+            <div class="stat-sub">499 000 so'm/oy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Elite</div>
+            <div class="stat-value" id="stat-elite">0</div>
+            <div class="stat-sub">899 000 so'm/oy</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <h2>So'nggi qo'shilgan a'zolar</h2>
+            <a href="#members" class="btn btn-outline btn-sm" onclick="showPage('members', null)">Barchasini ko'rish</a>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Login</th>
+                <th>Tarif</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-table">
+              <tr>
+                <td colspan="5" style="text-align:center; color:#aaa; padding:30px;">Hozircha a'zo yo'q</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-members" class="page" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>A'zolar</h1>
+            <p>Barcha ro'yxatdagi a'zolar</p>
+          </div>
+          <a href="#add-member" class="btn btn-lime btn-sm" onclick="showPage('add-member', null)">+ Yangi a'zo</a>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header">
+            <h2>A'zolar ro'yxati</h2>
+            <span id="members-count" class="badge badge-lime">0 ta</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Ism</th>
+                <th>Login</th>
+                <th>Tarif</th>
+                <th>Amallar</th>
+              </tr>
+            </thead>
+            <tbody id="members-table">
+              <tr>
+                <td colspan="5" style="text-align:center; color:#aaa; padding:30px;">Hozircha a'zo yo'q</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="page-trainers" class="page" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Murabbiylar</h1>
+            <p>Jamoaning professional a'zolari</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">CrossFit</div>
+            <div class="stat-value">Adam Lloyd</div>
+            <div class="stat-sub">CrossFit murabbiy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Yoga</div>
+            <div class="stat-value">Caroline</div>
+            <div class="stat-sub">Yoga murabbiy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Kuch mashqi</div>
+            <div class="stat-value">Vaughn</div>
+            <div class="stat-sub">Kuch murabbiy</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-add-member" class="page" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Yangi a'zo qo'shish</h1>
+            <p>Ma'lumotlarni to'ldiring</p>
+          </div>
+        </div>
+
+        <div id="add-alert" class="alert alert-success" style="display:none;"></div>
+
+        <div class="form-section">
+          <h2>A'zo ma'lumotlari</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Ism familiya</label>
+              <input type="text" id="new-name" placeholder="Masalan: Ali Valiyev">
+            </div>
+            <div class="form-group">
+              <label>Login</label>
+              <input type="text" id="new-username" placeholder="Masalan: ali123">
+            </div>
+            <div class="form-group">
+              <label>Parol</label>
+              <input type="password" id="new-password" placeholder="Kamida 6 belgi">
+            </div>
+            <div class="form-group">
+              <label>Tarif</label>
+              <select id="new-plan">
+                <option value="">Tarif tanlang</option>
+                <option value="Starter">Starter — 299 000 so'm</option>
+                <option value="Pro">Pro — 499 000 so'm</option>
+                <option value="Elite">Elite — 899 000 so'm</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-outline" onclick="clearForm()">Tozalash</button>
+            <button class="btn btn-lime" onclick="addMember()">Saqlash</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-settings" class="page" style="display:none;">
+        <div class="page-header">
+          <div>
+            <h1>Sozlamalar</h1>
+            <p>Tizim va admin sozlamalari</p>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Admin ma'lumotlari</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Admin login</label>
+              <input type="text" value="admin" readonly style="opacity:0.6;">
+            </div>
+            <div class="form-group">
+              <label>Joriy parol</label>
+              <input type="password" id="curr-pass" placeholder="Joriy parol">
+            </div>
+            <div class="form-group full">
+              <label>Yangi parol</label>
+              <input type="password" id="new-pass" placeholder="Yangi parol">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-lime" onclick="saveSettings()">Saqlash</button>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h2>Ma'lumotlar</h2>
+          <div class="alert alert-danger" style="margin-bottom:0;">
+            Barcha a'zolar ma'lumotlarini o'chirish — bu amal qaytarib bo'lmaydi.
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-danger" onclick="clearAll()">Barcha a'zolarni o'chirish</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>
+    <p>© 2024 JungleGym Admin Panel</p>
+  </footer>
+
+  <script>
+    const session = JSON.parse(localStorage.getItem('pf_session') || 'null');
+    if (!session || session.role !== 'admin') {
+      window.location.href = 'SignIn.html';
+    }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const btn = document.querySelector('.theme-toggle');
+      const icon = btn.querySelector('.toggle-icon');
+      const label = btn.querySelector('.toggle-label');
+
+      const current = root.getAttribute('data-theme');
+
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const isDark = current === 'dark' || (!current && systemDark);
+
+      if (isDark) {
+        // Switch to light
+        root.setAttribute('data-theme', 'light');
+        label.textContent = 'Tun';
+        localStorage.setItem('pf_theme', 'light');
+      } else {
+        // Switch to dark
+        root.setAttribute('data-theme', 'dark');
+        label.textContent = 'Kun';
+        localStorage.setItem('pf_theme', 'dark');
+      }
+    }
+
+    // Apply saved theme on page load
+    (function applyTheme() {
+      const saved = localStorage.getItem('pf_theme');
+      const root = document.documentElement;
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+      let isDark;
+      if (saved) {
+        root.setAttribute('data-theme', saved);
+        isDark = saved === 'dark';
+      } else {
+        isDark = systemDark;
+      }
+
+      // Update button once DOM is ready
+      document.addEventListener('DOMContentLoaded', function () {
+        const btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        const icon = btn.querySelector('.toggle-icon');
+        const label = btn.querySelector('.toggle-label');
+        if (isDark) {
+          label.textContent = 'Kun';
+        } else {
+          label.textContent = 'Tun';
+        }
+      });
+    })();
+    // ---- END THEME TOGGLE ----
+
+    function showPage(name, clickedLink) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.getElementById('page-' + name).style.display = 'block';
+
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+      if (clickedLink) {
+        clickedLink.classList.add('active');
+      } else {
+        const match = document.querySelector(`.sidebar a[href="#${name}"]`);
+        if (match) match.classList.add('active');
+      }
+
+      if (name === 'dashboard') renderDashboard();
+      if (name === 'members') renderMembers();
+    }
+
+    function getMembers() {
+      return JSON.parse(localStorage.getItem('pf_members') || '[]');
+    }
+
+    function renderDashboard() {
+      const members = getMembers();
+      document.getElementById('stat-total').textContent = members.length;
+      document.getElementById('stat-starter').textContent = members.filter(m => m.plan === 'Starter').length;
+      document.getElementById('stat-pro').textContent = members.filter(m => m.plan === 'Pro').length;
+      document.getElementById('stat-elite').textContent = members.filter(m => m.plan === 'Elite').length;
+
+      const tbody = document.getElementById('recent-table');
+      const last5 = members.slice(-5).reverse();
+      if (!last5.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;padding:30px;">Hozircha a\'zo yo\'q</td></tr>';
+        return;
+      }
+      tbody.innerHTML = last5.map((m, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${m.name}</td>
+          <td>${m.username}</td>
+          <td><span class="badge badge-lime">${m.plan}</span></td>
+          <td><span class="badge badge-active">Faol</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMembers() {
+      const members = getMembers();
+      document.getElementById('members-count').textContent = members.length + ' ta';
+      const tbody = document.getElementById('members-table');
+      if (!members.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#aaa;padding:30px;">Hozircha a\'zo yo\'q</td></tr>';
+        return;
+      }
+      tbody.innerHTML = members.map((m, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${m.name}</td>
+          <td>${m.username}</td>
+          <td><span class="badge badge-lime">${m.plan}</span></td>
+          <td>
+            <button class="btn btn-danger btn-sm" onclick="deleteMember(${i})">O'chirish</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addMember() {
+      const name = document.getElementById('new-name').value.trim();
+      const username = document.getElementById('new-username').value.trim();
+      const password = document.getElementById('new-password').value.trim();
+      const plan = document.getElementById('new-plan').value;
+      const alertEl = document.getElementById('add-alert');
+
+      if (!name || !username || !password || !plan) {
+        alertEl.textContent = ' Iltimos, barcha maydonlarni to\'ldiring.';
+        alertEl.className = 'alert alert-danger';
+        alertEl.style.display = 'block';
+        return;
+      }
+
+      const members = getMembers();
+      if (members.find(m => m.username === username)) {
+        alertEl.textContent = ' Bu login allaqachon mavjud.';
+        alertEl.className = 'alert alert-danger';
+        alertEl.style.display = 'block';
+        return;
+      }
+
+      members.push({ name, username, password, plan });
+      localStorage.setItem('pf_members', JSON.stringify(members));
+
+      alertEl.textContent = `✓ "${name}" muvaffaqiyatli qo\'shildi.`;
+      alertEl.className = 'alert alert-success';
+      alertEl.style.display = 'block';
+      clearForm();
+      setTimeout(() => { alertEl.style.display = 'none'; }, 3000);
+    }
+
+    function clearForm() {
+      ['new-name', 'new-username', 'new-password'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('new-plan').value = '';
+    }
+
+    function deleteMember(index) {
+      if (!confirm('Bu a\'zoni o\'chirishni tasdiqlaysizmi?')) return;
+      const members = getMembers();
+      members.splice(index, 1);
+      localStorage.setItem('pf_members', JSON.stringify(members));
+      renderMembers();
+    }
+
+    function saveSettings() {
+      alert('Sozlamalar saqlandi (demo).');
+    }
+
+    function clearAll() {
+      if (!confirm('Barcha a\'zolarni o\'chirishni tasdiqlaysizmi? Bu amal qaytarib bo\'lmaydi!')) return;
+      localStorage.removeItem('pf_members');
+      alert('Barcha a\'zolar o\'chirildi.');
+    }
+
+    function logout() {
+      localStorage.removeItem('pf_session');
+      window.location.href = 'SignIn.html';
+    }
+
+    renderDashboard();
+
+  </script>
+
+</body>
+
+</html>

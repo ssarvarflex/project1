@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JungleGym — Kirish</title>
+  <link rel="stylesheet" href="signin-style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="shortcut icon" href="./pngwing.com.png" type="image/x-icon">
+</head>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --lime: #c8f135;
+    --lime-dim: rgba(200, 241, 53, 0.1);
+    --lime-dark: #a8d020;
+    --bg: #f5f5f5;
+    --bg-nav: #0a0a0a;
+    --bg-panel: #0d1a00;
+    --text: #222;
+    --muted: #777;
+    --nav-link: #aaa;
+    --border: #ddd;
+    --input-bg: #fff;
+    --input-bdr: #ccc;
+    --error-bg: rgba(204, 34, 34, 0.07);
+    --error-bdr: rgba(204, 34, 34, 0.3);
+    --error-text: #cc2222;
+    --panel-right-bg: #f5f5f5;
+    --card-bg: #f5f5f5;
+  }
+
+  body.dark-mode {
+    --bg: #0d0d0d;
+    --text: #e8e8e8;
+    --muted: #666;
+    --border: #2a2a2a;
+    --input-bg: #1a1a1a;
+    --input-bdr: #333;
+    --panel-right-bg: #111111;
+    --card-bg: #111111;
+  }
+
+  body {
+    font-family: 'Barlow', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  /* ---- LOGO ---- */
+  .logo-link {
+    text-decoration: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+  }
+
+  .logo-the {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 10px;
+    color: var(--lime);
+    letter-spacing: 2px;
+    margin-right: 4px;
+    font-weight: 400;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  .logo-main {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 2px;
+  }
+
+  .logo-gym {
+    font-family: 'Bebas Neue', 'Barlow', sans-serif;
+    font-size: 24px;
+    color: var(--lime);
+    letter-spacing: 2px;
+    margin-left: 4px;
+  }
+
+  nav {
+    background-color: var(--bg-nav);
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(200, 241, 53, 0.1);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .back-nav {
+    color: var(--nav-link);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .back-nav:hover {
+    color: var(--lime);
+  }
+
+  .theme-toggle {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-size: 13px;
+    color: #aaa;
+    font-family: 'Barlow', sans-serif;
+    font-weight: 600;
+    transition: border-color 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+  }
+
+  .theme-toggle .toggle-icon {
+    font-size: 15px;
+    transition: transform 0.4s;
+  }
+
+  body.dark-mode .theme-toggle .toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 54px);
+  }
+
+  .panel-left {
+    background: linear-gradient(160deg, #0a1500 0%, #111 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 70px;
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid rgba(200, 241, 53, 0.1);
+  }
+
+  .panel-bg-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 180px;
+    font-weight: 400;
+    color: rgba(200, 241, 53, 0.04);
+    bottom: -20px;
+    left: -10px;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: 8px;
+  }
+
+  .panel-left h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 18px;
+    color: #fff;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .panel-left h1 em {
+    color: var(--lime);
+    font-style: normal;
+    display: block;
+  }
+
+  .panel-left p {
+    font-size: 15px;
+    color: #888;
+    line-height: 1.7;
+    max-width: 340px;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+
+  .features {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .feature-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .feature span {
+    font-size: 14px;
+    color: #999;
+    font-weight: 600;
+  }
+
+  .panel-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 40px;
+    background: var(--panel-right-bg);
+    transition: background 0.3s;
+  }
+
+  .form-card {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--lime-dim);
+    color: var(--lime-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(200, 241, 53, 0.3);
+  }
+
+  .form-card h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .form-card .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  .role-select {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .role-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 11px;
+    border-radius: 3px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .role-btn.active,
+  .role-btn:hover {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: #111;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 7px;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--input-bdr);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 3px;
+    font-family: 'Barlow', Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, background 0.3s, color 0.3s;
+  }
+
+  input:focus {
+    border-color: var(--lime);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 0.5;
+  }
+
+  .btn-signin {
+    width: 100%;
+    background: #111;
+    color: var(--lime);
+    border: 2px solid #111;
+    padding: 13px;
+    border-radius: 3px;
+    font-family: 'Bebas Neue', 'Barlow', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, transform 0.1s;
+    margin-top: 4px;
+  }
+
+  body.dark-mode .btn-signin {
+    background: var(--lime);
+    color: #111;
+    border-color: var(--lime);
+  }
+
+  body.dark-mode .btn-signin:hover {
+    background: var(--lime-dark);
+    border-color: var(--lime-dark);
+    color: #111;
+  }
+
+  .btn-signin:hover {
+    background: var(--lime);
+    color: #111;
+    border-color: var(--lime);
+  }
+
+  .btn-signin:active {
+    transform: scale(0.99);
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .back-link {
+    text-align: center;
+  }
+
+  .back-link a {
+    color: var(--muted);
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .back-link a:hover {
+    color: var(--lime-dark);
+  }
+
+  .error-msg {
+    background: var(--error-bg);
+    border: 1px solid var(--error-bdr);
+    color: var(--error-text);
+    padding: 10px 14px;
+    border-radius: 3px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    display: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .panel-left {
+      padding: 40px;
+    }
+
+    .panel-left h1 {
+      font-size: 44px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    main {
+      grid-template-columns: 1fr;
+    }
+
+    .panel-left {
+      display: none;
+    }
+
+    nav {
+      padding: 12px 20px;
+    }
+
+    .panel-right {
+      padding: 40px 20px;
+    }
+  }
+</style>
+
+<body>
+
+  <nav>
+    <a href="JungleGym.html" class="logo-link">
+      <span class="logo-the">THE</span>
+      <span class="logo-main">JUNGLE</span><span class="logo-gym">GYM</span>
+    </a>
+    <div class="nav-right">
+      <button class="theme-toggle" onclick="toggleTheme()" title="Kun/Tun rejimi">
+        <span class="toggle-icon"></span>
+        <span class="toggle-label">Tun</span>
+      </button>
+      <a href="JungleGym.html" class="back-nav">← Saytga qaytish</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="panel-left">
+      <div class="panel-bg-text">JUNGLE</div>
+      <h1>Xush <em>kelibsiz!</em></h1>
+      <p>JungleGym — professional murabbiylar va zamonaviy jihozlar bilan sog'lom hayot yo'lida sherigingiz.</p>
+      <div class="features">
+        <div class="feature">
+          <div class="feature-dot"></div>
+          <span>Professional murabbiylar jamoasi</span>
+        </div>
+        <div class="feature">
+          <div class="feature-dot"></div>
+          <span>Zamonaviy sport jihozlari</span>
+        </div>
+        <div class="feature">
+          <div class="feature-dot"></div>
+          <span>Shaxsiy ovqatlanish rejasi</span>
+        </div>
+        <div class="feature">
+          <div class="feature-dot"></div>
+          <span>24/7 qo'llab-quvvatlash</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-right">
+      <div class="form-card">
+        <div class="tag">Kirish</div>
+        <h2>Akkauntga kiring</h2>
+        <p class="subtitle">Rolni tanlang va ma'lumotlaringizni kiriting</p>
+
+        <div class="role-select">
+          <button class="role-btn active" data-role="member" onclick="selectRole('member', this)"> A'zo</button>
+          <button class="role-btn" data-role="admin" onclick="selectRole('admin', this)"> Admin</button>
+        </div>
+
+        <div id="error-msg" class="error-msg">Login yoki parol noto'g'ri.</div>
+
+        <div class="form-group">
+          <label>Login</label>
+          <input type="text" id="username" placeholder="loginni kiriting..." />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="password" placeholder="••••••••" />
+        </div>
+
+        <button class="btn-signin" onclick="handleSignIn()">Kirish →</button>
+
+        <div class="divider"><span>yoki</span></div>
+        <div class="back-link"><a href="JungleGym.html">Ro'yxatdan o'tmasdan davom etish</a></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Theme toggle
+    const savedTheme = localStorage.getItem('jg_theme');
+    if (savedTheme === 'dark') applyDark();
+
+    function applyDark() {
+      document.body.classList.add('dark-mode');
+      const icon = document.querySelector('.toggle-icon');
+      const label = document.querySelector('.toggle-label');
+
+      if (label) label.textContent = 'Kun';
+    }
+
+    function applyLight() {
+      document.body.classList.remove('dark-mode');
+      const icon = document.querySelector('.toggle-icon');
+      const label = document.querySelector('.toggle-label');
+
+      if (label) label.textContent = 'Tun';
+    }
+
+    function toggleTheme() {
+      if (document.body.classList.contains('dark-mode')) {
+        applyLight();
+        localStorage.setItem('jg_theme', 'light');
+      } else {
+        applyDark();
+        localStorage.setItem('jg_theme', 'dark');
+      }
+    }
+
+    // Sign In logic
+    let selectedRole = 'member';
+
+    function selectRole(role, btn) {
+      selectedRole = role;
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function handleSignIn() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errEl = document.getElementById('error-msg');
+      errEl.style.display = 'none';
+
+      if (!username || !password) {
+        errEl.textContent = 'Iltimos, barcha maydonlarni to\'ldiring.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      if (selectedRole === 'admin') {
+        const admins = JSON.parse(localStorage.getItem('pf_admins') || '[]');
+        const defaultAdmin = { username: 'admin', password: 'admin123' };
+        const allAdmins = [defaultAdmin, ...admins];
+        const found = allAdmins.find(a => a.username === username && a.password === password);
+        if (found) {
+          localStorage.setItem('pf_session', JSON.stringify({ role: 'admin', username }));
+          window.location.href = 'Admin.html';
+        } else {
+          errEl.textContent = 'Admin login yoki parol noto\'g\'ri.';
+          errEl.style.display = 'block';
+        }
+      } else {
+        const members = JSON.parse(localStorage.getItem('pf_members') || '[]');
+        const found = members.find(m => m.username === username && m.password === password);
+        if (found) {
+          localStorage.setItem('pf_session', JSON.stringify({ role: 'member', username, name: found.name }));
+          window.location.href = 'JungleGym.html';
+        } else {
+          errEl.textContent = 'A\'zo topilmadi. Admin orqali ro\'yxatdan o\'ting.';
+          errEl.style.display = 'block';
+        }
+      }
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') handleSignIn(); });
+  </script>
+
+</body>
+
+</html>
